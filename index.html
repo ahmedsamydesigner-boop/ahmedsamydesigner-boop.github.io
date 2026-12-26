@@ -92,42 +92,42 @@ const BASE = 'https://' + OWNER + '.github.io';
 
 const TOOLS = [
   {
-    repo: 'utm-link-builder', icon: '🔗', kind: 'ext',
+    repo: 'utm-link-builder', mark: 'UTM', tint: '#5b8cff', kind: 'ext',
     ar: { name: 'منشئ روابط UTM', desc: 'رابط نظيف بوسم المصدر والوسيط والحملة، بضغطة نسخ، بآخر ستة روابط محفوظة.' },
     en: { name: 'UTM Link Builder', desc: 'Clean campaign links with source, medium and campaign tags, one-click copy, last six kept.' }
   },
   {
-    repo: 'whatsapp-click-to-chat-egypt', icon: '💬', kind: 'ext',
+    repo: 'whatsapp-click-to-chat-egypt', mark: 'WA', tint: '#25d366', kind: 'ext',
     ar: { name: 'واتساب كليك تو شات', desc: 'كليك يمين على أي رقم في أي صفحة يفتح محادثة واتساب بصيغة +20 ومعها رسالتك المحفوظة.' },
     en: { name: 'WhatsApp Click-to-Chat', desc: 'Right-click any number on any page to open WhatsApp in +20 form with your saved message.' }
   },
   {
-    repo: 'image-batch-resizer', icon: '🖼️', kind: 'app', app: true,
+    repo: 'image-batch-resizer', mark: 'IMG', tint: '#a78bfa', kind: 'app', app: true,
     ar: { name: 'ضاغط ومصغّر الصور', desc: 'حتى ٥٠ صورة: حدد العرض والجودة ونزّل ملف ZIP. الصور لا تُرفع لأي سيرفر.' },
     en: { name: 'Batch Image Resizer', desc: 'Up to 50 images: set max width and quality, download a ZIP. Nothing is uploaded.' }
   },
   {
-    repo: 'arabic-tafqeet', icon: '🧾', kind: 'app', app: true,
+    repo: 'arabic-tafqeet', mark: '١٢٣', tint: '#f0b429', kind: 'app', app: true,
     ar: { name: 'تفقيط', desc: 'تحويل المبلغ إلى كلمات عربية صحيحة للفواتير والعقود، مع العملة والكسر.' },
     en: { name: 'Arabic Tafqeet', desc: 'Numbers to correct Arabic words for invoices and contracts, with currency and fraction.' }
   },
   {
-    repo: 'product-listing-writer', icon: '🛍️', kind: 'app', app: true,
+    repo: 'product-listing-writer', mark: 'PL', tint: '#f472b6', kind: 'app', app: true,
     ar: { name: 'كاتب إعلانات المنتجات', desc: 'اسم منتج أو صورة، ويطلع عنوان ونقاط ووصف جاهزين للنشر بالعربي والإنجليزي.' },
     en: { name: 'Product Listing Writer', desc: 'A name or a photo in, a ready listing out: title, bullets and description in Arabic and English.' }
   },
   {
-    repo: 'whatsapp-reply-suggester', icon: '⚡', kind: 'app', app: true,
+    repo: 'whatsapp-reply-suggester', mark: '↵', tint: '#34d399', kind: 'app', app: true,
     ar: { name: 'مقترح ردود واتساب', desc: 'الصق رسالة العميل، وخد ٣ ردود قصيرة بنبرتك، مع نبرة «زي أسلوبي».' },
     en: { name: 'WhatsApp Reply Suggester', desc: 'Paste the customer message, get three short replies in your tone, including a "my voice" mode.' }
   },
   {
-    repo: 'page-summarizer', icon: '📄', kind: 'ext',
+    repo: 'page-summarizer', mark: 'SUM', tint: '#38bdf8', kind: 'ext',
     ar: { name: 'ملخص الصفحة', desc: 'خمسة سطور تلخص أي صفحة، وكل بيانات التواصل عليها بأزرار نسخ.' },
     en: { name: 'Page Summarizer', desc: 'Five lines that summarise any page, plus every contact detail on it with copy buttons.' }
   },
   {
-    repo: 'seo-meta-generator', icon: '🔎', kind: 'ext',
+    repo: 'seo-meta-generator', mark: 'SEO', tint: '#fb923c', kind: 'ext',
     ar: { name: 'عنوان ووصف SEO', desc: 'عنوان ووصف جاهزين لجوجل بالعربي والإنجليزي، مع فحص أطوال الصفحة الحالية.' },
     en: { name: 'SEO Title & Meta', desc: 'Google-ready title and meta description in Arabic and English, with a length check of the page.' }
   }
@@ -190,7 +190,12 @@ function render() {
     top.className = 'toolTop';
     const icon = document.createElement('div');
     icon.className = 'icon';
-    icon.textContent = tool.icon;
+    icon.textContent = tool.mark;
+    icon.style.background = 'color-mix(in srgb, ' + tool.tint + ' 18%, transparent)';
+    icon.style.color = tool.tint;
+    icon.style.fontWeight = '800';
+    icon.style.fontSize = tool.mark.length > 2 ? '11px' : '14px';
+    icon.style.letterSpacing = '.02em';
     const h2 = document.createElement('h2');
     h2.textContent = tool[lang].name;
     const small = document.createElement('small');
